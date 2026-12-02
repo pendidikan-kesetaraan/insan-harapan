@@ -7,18 +7,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* Import Font yang lebih modern */
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
         
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif; 
-            /* Background gradien mesh yang hidup dan modern */
             background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 50%, #f3e8ff 100%);
             background-attachment: fixed;
         }
         .hide { display: none !important; }
         
-        /* Efek Glassmorphism Premium */
         .glass-panel {
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(16px);
@@ -27,7 +24,6 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
         }
 
-        /* Animasi Mengambang (Floating) untuk memperindah UI */
         .float-anim {
             animation: floating 3s ease-in-out infinite;
         }
@@ -37,7 +33,6 @@
             100% { transform: translateY(0px); }
         }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
@@ -46,7 +41,6 @@
 </head>
 <body class="text-gray-800 antialiased min-h-screen flex flex-col">
 
-    <!-- NAVBAR EFEK GLASS -->
     <nav class="glass-panel sticky top-0 z-50 shadow-sm border-b border-white/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-20 items-center">
             <div class="flex items-center font-extrabold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600">
@@ -64,10 +58,7 @@
         </div>
     </nav>
 
-    <!-- CONTAINER UTAMA -->
     <main class="max-w-7xl mx-auto px-4 py-10 w-full flex-grow relative">
-
-        <!-- DEKORASI BACKGROUND 3D ORBS -->
         <div class="absolute top-20 left-10 w-64 h-64 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse z-0 pointer-events-none"></div>
         <div class="absolute top-40 right-10 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse z-0 pointer-events-none" style="animation-delay: 2s;"></div>
 
@@ -95,8 +86,6 @@
 
         <!-- LAYER 2: DASHBOARD ADMIN -->
         <div id="viewAdmin" class="hide relative z-10 space-y-8">
-            
-            <!-- Header & Switch to Siswa -->
             <div class="glass-panel p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 border-l-8 border-l-yellow-400">
                 <div class="flex items-center gap-6">
                     <div class="bg-yellow-100 p-4 rounded-2xl shadow-inner">
@@ -108,7 +97,7 @@
                     </div>
                 </div>
                 <div class="flex flex-col items-center bg-gray-50 p-4 rounded-2xl border border-gray-200 shadow-sm w-full md:w-auto">
-                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2"><i class="fas fa-eye mr-1"></i> Preview Cepat Siswa</span>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2"><i class="fas fa-eye mr-1"></i> Preview Siswa</span>
                     <div class="flex gap-2">
                         <button onclick="previewSiswa('Paket A')" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-xl font-bold text-sm transition-colors shadow-sm">Paket A</button>
                         <button onclick="previewSiswa('Paket B')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 px-4 py-2 rounded-xl font-bold text-sm transition-colors shadow-sm">Paket B</button>
@@ -118,7 +107,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- PANEL UPLOAD (KIRI) -->
                 <div class="lg:col-span-1 glass-panel p-6 md:p-8 rounded-3xl h-fit">
                     <h3 class="text-xl font-extrabold mb-6 flex items-center text-gray-800">
                         <div class="bg-green-100 p-2 rounded-lg mr-3"><i class="fas fa-cloud-upload-alt text-green-600"></i></div> 
@@ -134,17 +122,14 @@
                                 <option value="Paket C">Paket C (Setara SMA)</option>
                             </select>
                         </div>
-
                         <div>
                             <label class="block text-sm font-bold text-gray-600 mb-1">Mata Pelajaran</label>
                             <select id="admMapel" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none font-medium transition"></select>
                         </div>
-
                         <div>
                             <label class="block text-sm font-bold text-gray-600 mb-1">Judul Materi / Bab <span class="text-xs text-gray-400 font-normal">(Opsional)</span></label>
                             <input type="text" id="admJudul" placeholder="Contoh: Bab 1 - Ekosistem" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none font-medium transition">
                         </div>
-
                         <div>
                             <label class="block text-sm font-bold text-gray-600 mb-1">Tipe Konten</label>
                             <select id="admTipe" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none font-medium transition" onchange="toggleAdminQuizEditor()">
@@ -152,20 +137,17 @@
                                 <option value="PDF">Materi PDF & Kuis</option>
                             </select>
                         </div>
-
                         <div>
                             <label class="block text-sm font-bold text-gray-600 mb-1">Link GDrive (Video / PDF) <span class="text-red-500">*</span></label>
                             <input type="text" id="admLink" placeholder="Paste URL Google Drive di sini..." class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none font-medium transition">
                         </div>
-
-                        <!-- BULK EDITOR SOAL JSON -->
                         <div id="adminQuizEditor" class="hide bg-indigo-50/50 border border-indigo-100 p-5 rounded-2xl">
                             <div class="flex justify-between items-end mb-3">
                                 <div>
                                     <h4 class="font-bold text-indigo-900"><i class="fas fa-code mr-2 text-indigo-500"></i>Data Soal (Bulk Paste)</h4>
                                     <p class="text-xs text-indigo-600/70 mt-1">Paste format JSON soal langsung ke kotak ini.</p>
                                 </div>
-                                <button onclick="copyFormatSoal()" class="bg-white border border-indigo-200 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs px-3 py-1.5 rounded-lg shadow-sm transition-colors font-bold"><i class="fas fa-copy mr-1"></i>Copy Template</button>
+                                <button onclick="copyFormatSoal()" class="bg-white border border-indigo-200 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs px-3 py-1.5 rounded-lg shadow-sm transition-colors font-bold"><i class="fas fa-copy mr-1"></i>Template</button>
                             </div>
                             <textarea id="admSoalPaste" rows="5" placeholder='[
   {
@@ -185,9 +167,7 @@
                     </div>
                 </div>
 
-                <!-- PANEL REKAP (KANAN) -->
                 <div class="lg:col-span-2 flex flex-col gap-8">
-                    
                     <!-- REKAP NILAI SISWA -->
                     <div class="glass-panel p-6 md:p-8 rounded-3xl flex-grow">
                         <div class="flex justify-between items-center mb-6">
@@ -208,7 +188,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="tableRekapAdmin" class="divide-y divide-gray-100 bg-white/50">
-                                    <tr><td colspan="4" class="p-8 text-center text-gray-400 font-medium">Klik refresh untuk menarik data dari Spreadsheet...</td></tr>
+                                    <tr><td colspan="4" class="p-8 text-center text-gray-400 font-medium">Data kosong...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -235,12 +215,11 @@
                                     </tr>
                                 </thead>
                                 <tbody id="tableMateriAdmin" class="divide-y divide-gray-100 bg-white/50">
-                                    <tr><td colspan="5" class="p-8 text-center text-gray-400 font-medium">Menarik daftar materi...</td></tr>
+                                    <tr><td colspan="5" class="p-8 text-center text-gray-400 font-medium">Data kosong...</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
@@ -248,7 +227,6 @@
         <!-- LAYER 3: DASHBOARD SISWA -->
         <div id="viewSiswa" class="hide relative z-10">
             <div class="flex flex-col lg:flex-row gap-8">
-                
                 <!-- Sidebar Navigasi -->
                 <div class="w-full lg:w-72 flex-shrink-0">
                     <div class="glass-panel p-6 rounded-3xl sticky top-24 shadow-xl">
@@ -259,14 +237,13 @@
                             <h3 class="font-extrabold text-xl text-gray-800" id="sidebarPaketName">Paket Siswa</h3>
                             <p class="text-xs font-bold text-green-600 uppercase tracking-widest mt-1">Siswa Aktif</p>
                         </div>
-
                         <h4 class="text-xs font-extrabold text-gray-400 uppercase tracking-wider mb-3 px-2">Pilih Modul Belajar</h4>
                         <nav class="space-y-3" id="studentNav">
                             <button onclick="openMenuSiswa('video')" class="stu-nav w-full flex items-center px-5 py-4 rounded-2xl font-bold text-gray-500 hover:bg-white hover:shadow-md hover:text-green-600 transition-all border border-transparent">
-                                <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-3 icon-wrap"><i class="fas fa-play text-sm"></i></div> Video Interaktif
+                                <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-3 icon-wrap"><i class="fas fa-play text-sm"></i></div> Video Pembelajaran
                             </button>
                             <button onclick="openMenuSiswa('pdf')" class="stu-nav w-full flex items-center px-5 py-4 rounded-2xl font-bold text-gray-500 hover:bg-white hover:shadow-md hover:text-blue-600 transition-all border border-transparent">
-                                <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-3 icon-wrap"><i class="fas fa-book-open text-sm"></i></div> Materi Buku (PDF)
+                                <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-3 icon-wrap"><i class="fas fa-book-open text-sm"></i></div> Materi PDF
                             </button>
                             <button onclick="openMenuSiswa('soal')" class="stu-nav w-full flex items-center px-5 py-4 rounded-2xl font-bold text-gray-500 hover:bg-white hover:shadow-md hover:text-purple-600 transition-all border border-transparent">
                                 <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-3 icon-wrap"><i class="fas fa-tasks text-sm"></i></div> Latihan Soal
@@ -277,7 +254,6 @@
 
                 <!-- Konten Utama Siswa -->
                 <div class="flex-grow glass-panel p-6 md:p-8 rounded-3xl min-h-[70vh]">
-                    <!-- Judul Section -->
                     <div class="border-b border-gray-200/60 pb-4 mb-6 flex items-center">
                         <div id="secIcon" class="w-12 h-12 rounded-2xl bg-green-100 flex items-center justify-center mr-4 shadow-inner">
                             <i class="fas fa-play text-xl text-green-600"></i>
@@ -296,20 +272,32 @@
                         <p class="font-bold text-gray-500">Memuat Modul Pembelajaran...</p>
                     </div>
                     
-                    <!-- Grid List Materi -->
                     <div id="stuGridList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
                 </div>
             </div>
         </div>
-
     </main>
+
+    <!-- MODAL PDF FLIP -->
+    <div id="modalPdf" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-[100] hide flex items-center justify-center p-2 md:p-6">
+        <div class="bg-white rounded-3xl w-full max-w-5xl h-full md:h-[90vh] flex flex-col overflow-hidden shadow-2xl relative border border-gray-100">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-white">
+                <h3 id="pdfTitle" class="font-extrabold text-gray-800 text-lg">Materi PDF</h3>
+                <div class="space-x-2 flex items-center">
+                    <a id="pdfDownloadBtn" href="#" target="_blank" class="bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white px-5 py-2 rounded-xl text-sm font-bold transition-colors"><i class="fas fa-download mr-2"></i> Download</a>
+                    <button onclick="closeModal('modalPdf')" class="text-gray-400 hover:text-red-500 hover:bg-red-50 w-10 h-10 rounded-full flex items-center justify-center transition-colors"><i class="fas fa-times text-xl"></i></button>
+                </div>
+            </div>
+            <div class="flex-grow bg-gray-100">
+                <iframe id="pdfFrame" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL KUIS SISWA -->
     <div id="modalKuisSiswa" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-[100] hide flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-gray-100 transform transition-all">
-            
-            <!-- Header Modal -->
-            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 md:p-8 text-white flex justify-between items-start flex-shrink-0">
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 p-6 md:p-8 text-white flex justify-between items-start flex-shrink-0">
                 <div>
                     <span id="kuisMapelText" class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-extrabold tracking-wider uppercase mb-3 inline-block shadow-sm border border-white/30">Mata Pelajaran</span>
                     <h2 class="text-2xl md:text-3xl font-extrabold drop-shadow-md leading-tight" id="kuisJudulText">Latihan Soal</h2>
@@ -319,10 +307,7 @@
                 </button>
             </div>
 
-            <!-- Body Modal (Scrollable) -->
             <div class="p-6 md:p-8 overflow-y-auto flex-grow bg-gray-50/50">
-                
-                <!-- Identitas Siswa -->
                 <div class="mb-8 bg-white p-6 rounded-2xl shadow-sm border border-yellow-200 relative overflow-hidden">
                     <div class="absolute top-0 left-0 w-1 h-full bg-yellow-400"></div>
                     <label class="block font-extrabold text-gray-700 mb-2 flex items-center">
@@ -330,13 +315,9 @@
                     </label>
                     <input type="text" id="namaSiswaKuis" placeholder="Ketik nama Anda di sini sebelum mulai menjawab..." class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:ring-4 focus:ring-yellow-500/20 focus:border-yellow-500 font-bold text-gray-800 transition-all">
                 </div>
-                
-                <div id="kuisSoalContainer" class="space-y-6">
-                    <!-- Rendered dynamically -->
-                </div>
+                <div id="kuisSoalContainer" class="space-y-6"></div>
             </div>
 
-            <!-- Footer Modal -->
             <div class="p-6 border-t border-gray-100 bg-white flex justify-end flex-shrink-0">
                 <button id="btnSubmitKuis" onclick="kalkulasiKuis()" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-8 py-4 rounded-2xl font-extrabold shadow-lg shadow-green-500/30 text-lg w-full md:w-auto transition-all transform hover:-translate-y-1">
                     <i class="fas fa-paper-plane mr-2"></i> Kumpulkan Jawaban
@@ -347,30 +328,23 @@
 
     <!-- LOGIC JAVASCRIPT -->
     <script>
-        // --- KONFIGURASI API (WAJIB DIGANTI SAAT DEPLOY) ---
-        const API_URL = "https://script.google.com/macros/s/AKfycbzetAyN6YTJBRKwdwFMuWiI9t-KiLDpaNb3OQedcfvN7gzvPL_vEXcw11pSEUs28LIA/exec";
+        // PASTIKAN GANTI INI DENGAN URL DEPLOYMENT APPS SCRIPT ANDA YANG BARU (V4)
+        const API_URL = "MASUKKAN_LINK_APPS_SCRIPT_DISINI";
 
-        // State Aplikasi
         let currentUser = null; 
         let semuaMateri = [];
         let currentMenuSiswa = 'video';
         
-        // Data Referensi Mapel
         const dataMapel = {
-            'Paket A': ['Pendidikan Agama', 'PPKn', 'Bahasa Indonesia', 'Matematika', 'IPA', 'IPS', 'Seni Budaya & Prakarya (SBdP)', 'PJOK'],
+            'Paket A': ['Pendidikan Agama', 'PPKn', 'Bahasa Indonesia', 'Matematika', 'IPA', 'IPS', 'Seni Budaya & Prakarya', 'PJOK'],
             'Paket B': ['Pendidikan Agama', 'PPKn', 'Bahasa Indonesia', 'Matematika', 'IPA', 'IPS', 'Bahasa Inggris', 'Seni Budaya', 'PJOK', 'Prakarya'],
             'Paket C': ['Pendidikan Agama', 'PPKn', 'Bahasa Indonesia', 'Matematika', 'Sejarah', 'Bahasa Inggris', 'Sosiologi', 'Geografi', 'Ekonomi', 'Biologi', 'Fisika', 'Kimia']
         };
 
-        // Handle Enter Key pada Token Input
         function handleEnter(e) {
-            if(e.key === 'Enter') {
-                e.preventDefault();
-                cekToken();
-            }
+            if(e.key === 'Enter') { e.preventDefault(); cekToken(); }
         }
 
-        // --- SISTEM NAVIGASI UI ---
         function ubahLayer(layer) {
             document.getElementById('viewAuth').classList.add('hide');
             document.getElementById('viewAdmin').classList.add('hide');
@@ -384,11 +358,9 @@
                 document.getElementById('navUserArea').classList.remove('hide');
                 document.getElementById('navUserName').innerText = "Administrator";
                 document.getElementById('navUserName').className = "hidden md:inline-block px-4 py-1.5 rounded-full bg-yellow-100 text-yellow-700 text-sm font-extrabold border border-yellow-200";
-                
                 btnNav.innerHTML = '<i class="fas fa-sign-out-alt mr-2"></i>Keluar';
                 btnNav.className = "bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white px-5 py-2 rounded-xl font-bold text-sm transition-all transform hover:scale-105 shadow-md shadow-red-500/30";
                 btnNav.onclick = logout;
-
                 loadRekapAdmin();
                 loadDaftarMateriAdmin(); 
                 updateMapelDropdown('admMapel', 'Paket A'); 
@@ -409,7 +381,6 @@
                     btnNav.className = "bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white px-5 py-2 rounded-xl font-bold text-sm transition-all transform hover:scale-105 shadow-md shadow-red-500/30";
                     btnNav.onclick = logout;
                 }
-
                 loadMateriSiswa();
             }
             else {
@@ -417,7 +388,6 @@
             }
         }
 
-        // --- SISTEM AUTENTIKASI (SATU PINTU) ---
         function cekToken() {
             const tk = document.getElementById('inputToken').value.trim().toUpperCase();
             if(!tk) return alert("Silakan masukkan token akses terlebih dahulu!");
@@ -442,11 +412,6 @@
                 document.getElementById('inputToken').value = '';
                 ubahLayer('siswa');
             }
-            else if(document.getElementById('inputToken').value.trim() === 'admin.insanharapan2026') {
-                 currentUser = { is_admin: true, nama: "Admin" };
-                 document.getElementById('inputToken').value = '';
-                 ubahLayer('admin');
-            }
             else {
                 alert("Token Akses Tidak Valid! Pastikan token Anda benar (misal: PAKETA, PAKETB, PAKETC).");
             }
@@ -462,13 +427,10 @@
             ubahLayer('auth');
         }
 
-        // --- DASHBOARD ADMIN (UPLOAD & BULK KUIS EDITOR) ---
         function updateMapelDropdown(elementId, paket) {
             const sel = document.getElementById(elementId);
             sel.innerHTML = '';
-            dataMapel[paket].forEach(m => {
-                sel.innerHTML += `<option value="${m}">${m}</option>`;
-            });
+            dataMapel[paket].forEach(m => { sel.innerHTML += `<option value="${m}">${m}</option>`; });
         }
 
         function toggleAdminQuizEditor() {
@@ -477,7 +439,7 @@
                 document.getElementById('adminQuizEditor').classList.remove('hide');
             } else {
                 document.getElementById('adminQuizEditor').classList.add('hide');
-                document.getElementById('admSoalPaste').value = ""; // Clear
+                document.getElementById('admSoalPaste').value = "";
             }
         }
 
@@ -493,20 +455,19 @@
   }
 ]`;
             navigator.clipboard.writeText(template).then(() => {
-                alert("Format JSON berhasil disalin! Silakan paste di kotak isian dan sesuaikan isi soalnya.");
+                alert("Format JSON berhasil disalin! Silakan paste di kotak isian.");
             });
         }
 
         function adminSimpanMateri() {
             const p = document.getElementById('admPaket').value;
             const m = document.getElementById('admMapel').value;
-            const j = document.getElementById('admJudul').value || "Materi Tanpa Judul"; // Judul Opsional
+            const j = document.getElementById('admJudul').value || "Materi Tanpa Judul"; 
             const t = document.getElementById('admTipe').value;
             let l = document.getElementById('admLink').value.trim();
             
             if(!l) return alert("Link GDrive wajib diisi!");
             
-            // Format G-Drive to preview
             if(l.includes('drive.google.com/file/d/')) {
                 l = l.replace('/view', '/preview').replace('?usp=sharing', '').replace('?usp=share_link', '');
                 if(!l.endsWith('/preview')) l += '/preview';
@@ -521,7 +482,7 @@
                         if(!Array.isArray(parsed)) throw "Bukan Array";
                         quizJsonString = JSON.stringify(parsed);
                     } catch(e) {
-                        return alert("Format Soal Error! Pastikan Anda menggunakan format JSON yang valid atau biarkan kosong jika tidak ada kuis.");
+                        return alert("Format Soal Error! Pastikan Anda menggunakan format JSON yang valid.");
                     }
                 }
             }
@@ -532,7 +493,11 @@
 
             const payload = { action: 'simpanMateri', paket: p, mapel: m, judul: j, tipe: t, link: l, soal: quizJsonString };
 
-            fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) })
+            fetch(API_URL, { 
+                method: 'POST', 
+                body: JSON.stringify(payload)
+                // TIDAK MENGGUNAKAN headers content-type MENCEGAH CORS OPTIONS
+            })
             .then(r => r.json()).then(res => {
                 alert("Berhasil! " + res.message);
                 btn.innerHTML = originalText;
@@ -541,7 +506,7 @@
                 document.getElementById('admSoalPaste').value = '';
                 loadDaftarMateriAdmin(); 
             }).catch(err => {
-                alert("Gagal koneksi. Pastikan API URL sudah benar.");
+                alert("Gagal koneksi. Pastikan API URL sudah benar dan deploy sebagai Anyone.");
                 btn.innerHTML = originalText;
             });
         }
@@ -599,7 +564,6 @@
             }).catch(()=> tb.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-red-400 font-medium">Gagal memuat.</td></tr>');
         }
 
-        // --- DASHBOARD SISWA (VIDEO, PDF, SOAL) ---
         function loadMateriSiswa() {
             document.getElementById('stuLoader').classList.remove('hide');
             document.getElementById('stuGridList').innerHTML = '';
@@ -608,7 +572,7 @@
             .then(r => r.json()).then(data => {
                 semuaMateri = data.data.filter(m => m.paket === currentUser.paket);
                 document.getElementById('stuLoader').classList.add('hide');
-                openMenuSiswa('video'); // DEFAULT TAMPILAN SISWA (POIN 3)
+                openMenuSiswa('video'); 
             }).catch(err => {
                 document.getElementById('stuLoader').innerHTML = "<p class='text-red-500 font-bold'>Gagal mengambil materi kelas.</p>";
             });
@@ -616,22 +580,16 @@
 
         function openMenuSiswa(menu) {
             currentMenuSiswa = menu;
-            
-            // Konfigurasi Navigasi UI
             const navItems = {
                 'video': { id: 0, title: 'Video Pembelajaran', desc: 'Tonton penjelasan interaktif langsung dari pengajar.', icon: 'fa-play', color: 'green' },
                 'pdf': { id: 1, title: 'Materi PDF & Buku', desc: 'Baca dan download modul pembelajaran lengkap.', icon: 'fa-book-open', color: 'blue' },
                 'soal': { id: 2, title: 'Latihan Soal Ujian', desc: 'Uji pemahaman Anda dengan mengerjakan kuis.', icon: 'fa-tasks', color: 'purple' }
             };
-
             const config = navItems[menu];
 
-            // Update UI Sidebar Active State
             const btns = document.querySelectorAll('.stu-nav');
             btns.forEach((btn, index) => {
                 const isAktif = index === config.id;
-                
-                // Reset Classes
                 btn.className = "stu-nav w-full flex items-center px-5 py-4 rounded-2xl font-bold transition-all border border-transparent";
                 const iconWrap = btn.querySelector('.icon-wrap');
                 
@@ -644,7 +602,6 @@
                 }
             });
 
-            // Update Judul Section
             document.getElementById('secTitle').innerText = config.title;
             document.getElementById('secDesc').innerText = config.desc;
             document.getElementById('secIcon').className = `w-12 h-12 rounded-2xl flex items-center justify-center mr-4 shadow-inner bg-${config.color}-100`;
@@ -716,7 +673,6 @@
             });
         }
 
-        // Action Menu Soal
         let kuisSedangDikerjakan = null; 
         let parsedSoalData = [];
 
@@ -724,7 +680,6 @@
             kuisSedangDikerjakan = semuaMateri.find(m => m.id == materiId);
             document.getElementById('kuisJudulText').innerText = kuisSedangDikerjakan.judul;
             document.getElementById('kuisMapelText').innerText = kuisSedangDikerjakan.mapel;
-            
             document.getElementById('namaSiswaKuis').value = '';
 
             const box = document.getElementById('kuisSoalContainer');
@@ -808,9 +763,7 @@ Data telah direkam ke sistem sekolah.`);
             });
         }
 
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hide');
-        }
+        function closeModal(id) { document.getElementById(id).classList.add('hide'); }
     </script>
 </body>
 </html>
